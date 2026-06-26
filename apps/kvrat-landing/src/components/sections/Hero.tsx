@@ -1,12 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Hero() {
   const [idea, setIdea] = useState('');
+  const router = useRouter();
+
+  const goToDashboard = () => {
+    const q = idea.trim() ? `?idea=${encodeURIComponent(idea.trim())}` : '';
+    router.push(`/dashboard${q}`);
+  };
 
   return (
     <section
+      id="hero"
       style={{
         padding: '120px 40px',
         maxWidth: 1200,
@@ -66,6 +74,7 @@ export default function Hero() {
         }}
       >
         <button
+          onClick={goToDashboard}
           style={{
             background: '#00E5FF',
             color: '#001018',
@@ -81,6 +90,9 @@ export default function Hero() {
         </button>
 
         <button
+          onClick={() => {
+            document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+          }}
           style={{
             background: 'transparent',
             color: '#ffffff',

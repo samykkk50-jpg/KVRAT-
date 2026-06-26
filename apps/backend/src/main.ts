@@ -7,8 +7,6 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
 
-import { Request, Response, NextFunction } from 'express';
-
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
 async function bootstrap() {
@@ -34,14 +32,6 @@ async function bootstrap() {
   app.use(cookieParser());
 
   // =========================
-  // UTF-8 FIX (Arabic support)
-  // =========================
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    next();
-  });
-
-  // =========================
   // GLOBAL VALIDATION PIPE
   // =========================
   app.useGlobalPipes(
@@ -58,10 +48,10 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
 
   // =========================
-  // CORS (FIXED FOR FLUTTER + NGROK)
+  // CORS (Flutter + Web + Mobile)
   // =========================
   app.enableCors({
-    origin: '*',
+    origin: true,
     credentials: true,
   });
 

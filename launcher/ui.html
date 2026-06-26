@@ -28,33 +28,17 @@ cursor:pointer;
 
 <h1>KVRAT Control Center</h1>
 
-<button onclick="startBackend()">
+<button onclick="window.kvratAPI.startBackend()">
 Start Backend
 </button>
 
-<button onclick="startFrontend()">
+<button onclick="window.kvratAPI.startFrontend()">
 Start Frontend
 </button>
 
-<button onclick="stopAll()">
+<button onclick="window.kvratAPI.stopAll()">
 Stop All
 </button>
-
-<script>
-const { ipcRenderer } = require("electron");
-
-function startBackend(){
- ipcRenderer.send("start-backend");
-}
-
-function startFrontend(){
- ipcRenderer.send("start-frontend");
-}
-
-function stopAll(){
- ipcRenderer.send("stop-all");
-}
-</script>
 
 </body>
 </html>

@@ -24,6 +24,7 @@ export default function HowItWorks() {
   
     return (
       <section
+        id="how-it-works"
         style={{
           maxWidth: 1200,
           margin: "100px auto",

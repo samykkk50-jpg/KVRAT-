@@ -28,6 +28,7 @@ export default function Features() {
   
     return (
       <section
+        id="features"
         style={{
           maxWidth: 1200,
           margin: "80px auto",

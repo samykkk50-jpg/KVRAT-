@@ -3,24 +3,26 @@ import OpenAI from 'openai';
 
 @Injectable()
 export class ImageGeneratorService {
-  private client: OpenAI;
+  private client: OpenAI | null = null;
 
   constructor() {
     const key = process.env.OPENAI_API_KEY;
-
-    if (!key) {
-      throw new Error('OPENAI_API_KEY is missing');
+    if (key) {
+      this.client = new OpenAI({ apiKey: key });
     }
-
-    this.client = new OpenAI({
-      apiKey: key,
-    });
   }
 
   async generate(prompt: string) {
+    if (!this.client) {
+      return {
+        success: false,
+        error: 'OPENAI_API_KEY is not configured',
+      };
+    }
+
     try {
       const result = await this.client.images.generate({
-        model: 'gpt-image-1',
+        model: 'dall-e-3',
         prompt: this.buildBrandPrompt(prompt),
         size: '1024x1024',
       });
@@ -30,11 +32,12 @@ export class ImageGeneratorService {
         prompt,
         image: result.data?.[0],
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error ? error.message : 'Image generation failed';
       return {
         success: false,
-        error: error?.message || 'Image generation failed',
-        details: error,
+        error: message,
       };
     }
   }
