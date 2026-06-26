@@ -8,15 +8,18 @@ import { IntentEngineService } from './brain/v2/intent-engine.service';
 @Injectable()
 export class AiManagerService {
 
+  private openai: OpenAI | null = null;
+
   constructor(
     private readonly hybridBrain: HybridBrainService,
     private readonly orchestrator: BrainOrchestratorService,
     private readonly intentEngine: IntentEngineService,
-  ) {}
-
-  private openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
+  ) {
+    const key = process.env.OPENAI_API_KEY;
+    if (key) {
+      this.openai = new OpenAI({ apiKey: key });
+    }
+  }
 
   // =========================
   // MAIN ENTRY (PRODUCTION)
@@ -37,7 +40,7 @@ export class AiManagerService {
     let openaiResult: string | null = null;
 
     // 4. OpenAI enhancement layer
-    if (shouldUseOpenAI) {
+    if (shouldUseOpenAI && this.openai) {
       try {
         const response = await this.openai.chat.completions.create({
           model: 'gpt-4o-mini',
